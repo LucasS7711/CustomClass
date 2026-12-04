@@ -17,6 +17,11 @@ public class Garage {
    private String name;
    private String color;
    
+   private mod turbo;
+   
+   public void main(String args[]) {
+      maintenance();
+   }
    //constructors
    
    // use this constructor to just add the car name, year, and mileage. This is to support the ability to add a stock car that you just baught, and edit and mod it later.
@@ -27,23 +32,24 @@ public class Garage {
    }
    
    public  Garage() {
-      int horsepower = 215;
-      int numSeats = 2;
-      int year = 1989;
-      int LastMaintenanceYear =2025;
-      double cost = 14000;
-      double weight = 2137.75;
-      double mileage  = 12000;
-      boolean isManual = true;
-      boolean isGas = true;
-      String driveTrainType = "5 speed manual";
-      String carType = "Eunos Roadster";
-      String modList = "wide body kit, turbo";
-      String name = "Na mx5 Miata";
-      String color  = "Midnight Purple";
+      this.horsepower = 215;
+      this.numSeats = 2;
+      this.year = 1989;
+      this.LastMaintenanceYear =2025;
+      this.cost = 14000;
+      this.weight = 2137.75;
+      this.mileage  = 12000;
+      this.isManual = true;
+      this.isGas = true;
+      this.driveTrainType = "5 speed manual";
+      this.carType = "Eunos Roadster";
+      this.modList = "wide body kit, turbo";
+      this.name = "Na mx5 Miata";
+      this.color  = "Midnight Purple";
+      this.turbo = null;
    }
    
-   public Garage(String name, String carType, String driveTrainType, String color, String modList, boolean isManual, boolean isGas, double mileage, double weight, double cost, int horsepower, int numSeats, int year, int LastMaintenanceYear) {
+   public Garage(String name, String carType, String driveTrainType, String color, String modList, boolean isManual, boolean isGas, double mileage, double weight, double cost, int horsepower, int numSeats, int year, int LastMaintenanceYear, mod Turbo) {
       this.horsepower = horsepower;
       this.numSeats = numSeats;
       this.year = year;
@@ -58,6 +64,7 @@ public class Garage {
       this.modList = modList;
       this.name = name;
       this.color  = color;
+      this.turbo = turbo;
    }
    
    //methods
@@ -74,7 +81,7 @@ public class Garage {
    
    // maintenance updates the year maintenance was done to the current year and says the time since last maintenance
    public void maintenance() {
-   
+      System.out.println("You just did maintenance on " + getName() + ", it has been " + LastMaintenanceYear + " years's since last Maintenance.");
    }
    
    // drive allows you to add a specific number of miles to the car and displays the current milage
@@ -83,8 +90,11 @@ public class Garage {
    }
    
    // paint allows you to change the color of the car
-   public void paint(String paintColor) {
-   
+   public void paint(String color) {
+      this.color = color;
+   }
+   public String getName() {
+      return name;
    }
    
    // stats displays the current stats of the car
