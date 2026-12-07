@@ -17,7 +17,7 @@ public class Garage {
    private String name;
    private String color;
    
-   private mod turbo;
+   private Mod turbo;
    
    public void main(String args[]) {
       maintenance();
@@ -49,7 +49,7 @@ public class Garage {
       this.turbo = null;
    }
    
-   public Garage(String name, String carType, String driveTrainType, String color, String modList, boolean isManual, boolean isGas, double mileage, double weight, double cost, int horsepower, int numSeats, int year, int LastMaintenanceYear, mod Turbo) {
+   public Garage(String name, String carType, String driveTrainType, String color, String modList, boolean isManual, boolean isGas, double mileage, double weight, double cost, int horsepower, int numSeats, int year, int LastMaintenanceYear, Mod Turbo) {
       this.horsepower = horsepower;
       this.numSeats = numSeats;
       this.year = year;
@@ -100,5 +100,8 @@ public class Garage {
    // stats displays the current stats of the car
    public String stats() {
       return null;
+   }
+   public String toString() {
+      return name + " is a " + year + " " + color + " " + carType + " that has " +  numSeats + "seats";
    }
 }
