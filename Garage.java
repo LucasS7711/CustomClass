@@ -1,3 +1,6 @@
+import java.util.List;
+import java.util.ArrayList;
+
 public class Garage {
    
    
@@ -19,6 +22,9 @@ public class Garage {
    
    private Mod turbo;
    
+   public static int numberOfCars = 0;
+   public static List<String> Cars = new ArrayList<>();
+   
    public void main(String args[]) {
       maintenance();
    }
@@ -29,6 +35,8 @@ public class Garage {
       this.name = name;
       this.year = year;
       this.mileage = mileage;
+      numberOfCars++;
+      Cars.add(name);
    }
    
    public  Garage() {
@@ -44,9 +52,11 @@ public class Garage {
       this.driveTrainType = "5 speed manual";
       this.carType = "Eunos Roadster";
       this.modList = "wide body kit, turbo";
-      this.name = "Na mx5 Miata";
+      this.name = "NA mx5 Miata";
       this.color  = "Midnight Purple";
       this.turbo = null;
+      numberOfCars++;
+      Cars.add("NA mx5 Miata");
    }
    
    public Garage(String name, String carType, String driveTrainType, String color, String modList, boolean isManual, boolean isGas, double mileage, double weight, double cost, int horsepower, int numSeats, int year, int LastMaintenanceYear, Mod Turbo) {
@@ -65,9 +75,16 @@ public class Garage {
       this.name = name;
       this.color  = color;
       this.turbo = turbo;
+      numberOfCars++;
+      Cars.add(name);
    }
    
    //methods
+   
+   // This is a static method to display cars you own
+   public static void whatsInMyGarage() {
+      System.out.println(Cars);
+   }
    
    // add mods allows you to add a mod to a list of mods, and says "(mod) has been added to (car name)"
    public void addMod(String mod) {
